@@ -1,4 +1,5 @@
 import { Locator, Page } from '@playwright/test';
+import { test } from '../fixtures/addToCartFixture'
 
 export class LoginPage {
   readonly page: Page;

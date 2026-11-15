@@ -1,11 +1,10 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../src/pages/LoginPage';
-import { HomePage } from '../src/pages/HomePage';
+import { expect } from '@playwright/test';
+import { test } from '../src/fixtures/addToCartFixture'
 
-test('test add to cart', async ({ page }) => {
+test('test add to cart', async ({ page , homePage, loginPage}) => {
   
   //Login
-  const loginPage = new LoginPage(page);
+  // const loginPage = new LoginPage(page);
   await loginPage.openApplication();
 
   await expect(page).toHaveTitle('Swag Labs');
@@ -15,7 +14,7 @@ test('test add to cart', async ({ page }) => {
   await expect(page).toHaveURL(/.*inventory.*/);
 
   //Add to Cart
-  const homePage = new HomePage(page);
+  // const homePage = new HomePage(page);
   await homePage.backPackAddToCart();
 
   // await expect(homePage.cartIcon).toHaveText('1');

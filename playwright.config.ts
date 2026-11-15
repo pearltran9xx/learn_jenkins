@@ -11,6 +11,13 @@ import { defineConfig, devices } from '@playwright/test';
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
+// timestamp format: 2026-11-15_13-53-00
+const timestamp = new Date()
+  .toISOString()
+  .replace(/T/, '_')
+  .replace(/:/g, '-')
+  .slice(0, 19);
+
 export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
@@ -27,12 +34,12 @@ export default defineConfig({
     // 'always': luôn mở sau khi chạy xong
     // 'on-failure': chỉ tự động mở khi có test bị FAIL (khuyên dùng)
     // 'never': không bao giờ tự mở
-    ['html', { open: 'always' }]
+    ['html', { open: 'on-failure' , outputFolder: `playwright-report/report-${timestamp}`,}]
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     screenshot: 'only-on-failure',
-    video: 'on', // use 'retain-on-failure' if expected that recording fail only
+    video: 'retain-on-failure', // use 'retain-on-failure' if expected that recording fail only
     trace: 'retain-on-failure', //only trace viewer if failed, use 'on' to always capturing trace, 
     //use 'retain-on-failure' if expected that recording fail only
     // or on-first-retry
@@ -58,15 +65,15 @@ export default defineConfig({
       },
     },
 
-    // {
-    //   name: 'firefox',
-    //   use: { ...devices['Desktop Firefox'] },
-    // },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'] },
+    },
 
-    // {
-    //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
-    // },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
+    },
 
     /* Test against mobile viewports. */
     // {
@@ -87,7 +94,7 @@ export default defineConfig({
     //   name: 'Google Chrome',
     //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     // },
-  ],
+  ], //end projects
 
   /* Run your local dev server before starting the tests */
   // webServer: {
