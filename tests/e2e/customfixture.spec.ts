@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test } from '../src/fixtures/basefixture';
+import { test } from '../../src/fixtures/basefixture';
 
 test('radio site', async ({ page , workerFixture1 , fixture1}) => {
   await page.goto('https://demoqa.com/radio-button');

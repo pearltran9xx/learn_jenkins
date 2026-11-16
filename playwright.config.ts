@@ -11,21 +11,20 @@ import { defineConfig, devices } from '@playwright/test';
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
-// timestamp format: 2026-11-15_13-53-00
-const timestamp = new Date()
-  .toISOString()
-  .replace(/T/, '_')
-  .replace(/:/g, '-')
-  .slice(0, 19);
 
 export default defineConfig({
+  // globalSetup: './global-set.ts', //this way, we won't see login process. use this method need 1 step below in use()
   testDir: './tests',
+  
   /* Run tests in files in parallel */
   fullyParallel: false, //true if all test case will run independently
+  
   // /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI, //set true if do not wanna use test.only, otherwise set false to allow using test.only
+  
   // /* Retry on CI only */
-  retries: process.env.CI ? 2 : 1,
+  retries: process.env.CI ? 2 : 0,
+  
   // /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined, // work means an independent browser/
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
@@ -34,19 +33,20 @@ export default defineConfig({
     // 'always': luôn mở sau khi chạy xong
     // 'on-failure': chỉ tự động mở khi có test bị FAIL (khuyên dùng)
     // 'never': không bao giờ tự mở
-    ['html', { open: 'on-failure' , outputFolder: `playwright-report/report-${timestamp}`,}]
+    ['html', { open: 'always' }]
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
+    // storageState: './playwright/.auth/auth.json', //for globalSetup
     screenshot: 'only-on-failure',
     video: 'retain-on-failure', // use 'retain-on-failure' if expected that recording fail only
-    trace: 'retain-on-failure', //only trace viewer if failed, use 'on' to always capturing trace, 
+    trace: 'on', //only trace viewer if failed, use 'on' to always capturing trace, 
     //use 'retain-on-failure' if expected that recording fail only
     // or on-first-retry
     headless: false,
     //Timeout
-    actionTimeout: 5 * 1000,
-    navigationTimeout: 5 * 1000,
+    actionTimeout: 10 * 1000,
+    navigationTimeout: 10 * 1000,
   }, //end use
   expect: {
   timeout: 2 * 1000,
@@ -54,21 +54,30 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+    //Use Project dependency authentication
+    {
+      name: 'setup',
+      // testMatch: 'login-orangehrm.setup.ts',
+      //other way
+      testMatch: /.*\.setup\.ts/,
+    },
     {
       name: 'chromium',
+      dependencies: ['setup'],
       use: {
         // ...devices['Desktop Chrome'], 
         viewport: null, // set this for fullscreen belows
         launchOptions: {
           args: ['--start-maximized'], // Open fullscreen
         },
+        storageState: 'playwright/.auth/user-hrm.json', //Use Project dependency authentication
       },
     },
 
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'] },
+    // },
 
     {
       name: 'webkit',

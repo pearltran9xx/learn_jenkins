@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test } from '../src/fixtures/addToCartFixture'
+import { test } from '../../src/fixtures/addToCartFixture'
 
 test('test add to cart', async ({ page , homePage, loginPage}) => {
   
