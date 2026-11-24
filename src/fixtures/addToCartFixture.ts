@@ -7,7 +7,6 @@ type MyFixtures = {
   homePage : HomePage;
 };
 
-
 export const test = baseTest.extend<MyFixtures>({
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
