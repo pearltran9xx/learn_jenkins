@@ -33,7 +33,14 @@ export default defineConfig({
     // 'always': luôn mở sau khi chạy xong
     // 'on-failure': chỉ tự động mở khi có test bị FAIL (khuyên dùng)
     // 'never': không bao giờ tự mở
-    ['html', { open: 'on-failure' }]
+    ['html', { open: 'on-failure' }],
+    [
+      'allure-playwright',
+      {
+        outputFolder: 'allure-results',
+        suiteTitle: true, // Gom nhóm theo tên file/describe
+      },
+    ],
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
