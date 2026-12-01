@@ -27,3 +27,4 @@ export class LoginPage {
     await this.loginButton.click();
   }
 }
+export { test , expect } from '@playwright/test';

@@ -68,34 +68,34 @@ export default defineConfig({
     //   //other way
     //   testMatch: /.*\.setup\.ts/,
     // },
-    {
-      name: 'api',
-      testDir: './tests/api', // Chỉ quét các file trong tests/api
-      use: {
-        baseURL: process.env.API_BASE_URL || 'https://restful-booker.herokuapp.com',
-        extraHTTPHeaders: {
-          'Accept': 'application/json',
-          'Content-Type': 'application/json', //consider to comment this code if using upload file(multipart), form
-          ...(process.env.API_BASIC_AUTH
-          ? { Authorization: `Basic ${process.env.API_BASIC_AUTH}` }
-          : {}),
-        },
-      },
-    },
     // {
-    //   name: 'chromium',
-    //   // dependencies: ['setup'],
+    //   name: 'api',
+    //   testDir: './tests/api', // Chỉ quét các file trong tests/api
     //   use: {
-    //     // ...devices['Desktop Chrome'], 
-    //     viewport: null, // set this for fullscreen belows
-    //     launchOptions: {
-    //       args: ['--start-maximized'], // Open fullscreen
+    //     baseURL: process.env.API_BASE_URL || 'https://restful-booker.herokuapp.com',
+    //     extraHTTPHeaders: {
+    //       'Accept': 'application/json',
+    //       'Content-Type': 'application/json', //consider to comment this code if using upload file(multipart), form
+    //       ...(process.env.API_BASIC_AUTH
+    //       ? { Authorization: `Basic ${process.env.API_BASIC_AUTH}` }
+    //       : {}),
     //     },
-    //     video: 'retain-on-failure',
-    //     screenshot: 'only-on-failure'
-    //     // storageState: 'playwright/.auth/user-hrm.json', //Use Project dependency authentication
     //   },
     // },
+    {
+      name: 'chromium',
+      // dependencies: ['setup'],
+      use: {
+        // ...devices['Desktop Chrome'], 
+        viewport: null, // set this for fullscreen belows
+        launchOptions: {
+          args: ['--start-maximized'], // Open fullscreen
+        },
+        video: 'retain-on-failure',
+        screenshot: 'only-on-failure'
+        // storageState: 'playwright/.auth/user-hrm.json', //Use Project dependency authentication
+      },
+    },
 
     // {
     //   name: 'firefox',
