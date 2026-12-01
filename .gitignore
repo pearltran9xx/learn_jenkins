@@ -7,6 +7,5 @@ env/
 !.env.example
 .DS_Store
 playwright/.auth/
-src/
 allure-results/
 allure-report/
