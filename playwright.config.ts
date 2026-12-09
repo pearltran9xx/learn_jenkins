@@ -50,7 +50,7 @@ export default defineConfig({
     trace: 'on', //only trace viewer if failed, use 'on' to always capturing trace, 
     //use 'retain-on-failure' if expected that recording fail only
     // or on-first-retry
-    headless: false,
+    headless: true,
     //Timeout
     actionTimeout: 10 * 1000,
     navigationTimeout: 10 * 1000,
