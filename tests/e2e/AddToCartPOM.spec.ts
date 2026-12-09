@@ -20,6 +20,6 @@ test('test add to cart', async ({ page , homePage, loginPage}) => {
   // await expect(homePage.cartIcon).toHaveText('1');
   await expect(homePage.cartIcon).toHaveCount(1);
   await expect(homePage.backpackRemoveButton).toBeVisible();
-
+ 
   
 });

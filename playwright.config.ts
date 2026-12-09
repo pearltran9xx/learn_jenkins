@@ -14,7 +14,7 @@ dotenv.config({ path: path.resolve(__dirname, 'env/.env.qa') }); //Input for env
 
 export default defineConfig({
   // globalSetup: './global-set.ts', //this way, we won't see login process. use this method need 1 step below in use()
-  testDir: './tests',
+  testDir: './tests/e2e',
   
   /* Run tests in files in parallel */
   fullyParallel: false, //true if all test case will run independently
@@ -23,7 +23,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI, //set true if do not wanna use test.only, otherwise set false to allow using test.only
   
   // /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
+  retries: process.env.CI ? 1 : 0,
   
   // /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined, // work means an independent browser/
@@ -102,10 +102,10 @@ export default defineConfig({
     //   use: { ...devices['Desktop Firefox'] },
     // },
 
-    // {
-    //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
-    // },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
+    },
 
     /* Test against mobile viewports. */
     // {
